@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: syncer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: syncer
+  template:
+    metadata:
+      labels:
+        app: syncer
+    spec:
+      imagePullSecrets:
+        - name: ghcr-creds
+      containers:
+        - name: syncer
+          image: ghcr.io/pparneetkaur2/module5-part3-pparneetkaur2-syncer:d7c371332896070e7bd405978a3c64de947e40bc
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: MONGO_URI
+              value: mongodb://mongo:27017/bank_app
+            - name: INTERVAL_SECONDS
+              value: "15"
+          resources:
+            requests:
+              cpu: 25m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi

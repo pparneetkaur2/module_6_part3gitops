@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: nginx-conf
+
+data:
+  nginx.conf: |
+    events {}
+
+    http {
+
+      log_format upstream_route '$request $status upstream=$upstream_addr';
+
+      server {
+
+        listen 80;
+
+        access_log /var/log/nginx/access.log upstream_route;
+
+        location /api/ {
+          proxy_pass http://backend:5000;
+          proxy_set_header Host $host;
+        }
+
+        location / {
+          proxy_pass http://studentportfolio:80;
+          proxy_set_header Host $host;
+        }
+      }
+    }
+
