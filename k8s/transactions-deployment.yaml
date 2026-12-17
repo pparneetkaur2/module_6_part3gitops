@@ -19,12 +19,10 @@ spec:
         app: transactions
 
     spec:
-      imagePullSecrets:
-        - name: ghcr-creds
       containers:
         - name: transactions
 
-          image: ghcr.io/pparneetkaur2/module5-part3-pparneetkaur2-transactions:d7c371332896070e7bd405978a3c64de947e40bc
+          image: ghcr.io/pparneetkaur2/module5-part3-pparneetkaur2-transactions:ba9d5c965b16b1e7487dfad24ce26de78b49975c
           imagePullPolicy: IfNotPresent
 
           ports:
