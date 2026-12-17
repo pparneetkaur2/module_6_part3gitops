@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: syncer
-          image: ghcr.io/pparneetkaur2/module5-part3-pparneetkaur2-syncer:c30fd046ddda76fe501ab08f80b6548d430c5452
+          image: ghcr.io/pparneetkaur2/module5-part3-pparneetkaur2-syncer:1ce7f18e9f0d1944cd529cbe27af2211b62f68eb
           imagePullPolicy: IfNotPresent
           env:
             - name: MONGO_URI

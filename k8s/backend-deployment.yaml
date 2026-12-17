@@ -22,7 +22,7 @@ spec:
       containers:
         - name: backend
 
-          image: ghcr.io/pparneetkaur2/module5-part3-pparneetkaur2-backend:c30fd046ddda76fe501ab08f80b6548d430c5452
+          image: ghcr.io/pparneetkaur2/module5-part3-pparneetkaur2-backend:1ce7f18e9f0d1944cd529cbe27af2211b62f68eb
           imagePullPolicy: IfNotPresent
 
           ports:
